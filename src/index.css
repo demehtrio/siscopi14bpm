@@ -159,3 +159,49 @@
     box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.55), 0 4px 6px -4px rgba(0, 0, 0, 0.55) !important;
   }
 }
+
+/* Tema Natalino: compositor-only subtle snowfall and string light twinkle */
+@keyframes natal-snow-fall {
+  0% {
+    transform: translate3d(0, -5vh, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(var(--natal-drift, 16px), 52vh, 0) rotate(180deg);
+  }
+  100% {
+    transform: translate3d(calc(var(--natal-drift, 16px) * -0.4), 108vh, 0) rotate(360deg);
+  }
+}
+
+@keyframes natal-twinkle {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+}
+
+.natal-snowflake {
+  animation-name: natal-snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.natal-twinkle {
+  animation: natal-twinkle 2.4s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .natal-snowflake {
+    display: none !important;
+  }
+  .natal-twinkle {
+    animation: none !important;
+  }
+}
+

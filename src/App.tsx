@@ -101,7 +101,7 @@ import {
   Heart,
   LifeBuoy,
   Gauge,
-  Ribbon
+  TreePine
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { jsPDF } from 'jspdf';
@@ -110,12 +110,13 @@ import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import InsideQSH from './components/InsideQSH';
 import {
-  DezembroLaranjaTopBar,
-  DezembroLaranjaBanner,
-  DezembroLaranjaModal,
-  DezembroLaranjaEmblem,
-  OrangeRibbonSVG
-} from './components/DezembroLaranja';
+  NatalTopBar,
+  NatalBanner,
+  NatalModal,
+  NatalEmblem,
+  NatalSnowfall,
+  ChristmasTreeSVG
+} from './components/Natal';
 import CalculoKmVtr from './components/CalculoKmVtr';
 import { ASSETS } from './assets/logos';
 import autovisionLogo from './assets/images/autovision_logo_1780679135411.png';
@@ -929,8 +930,9 @@ export default function App() {
   const [maintenanceModal, setMaintenanceModal] = useState<{ vehicle: Vehicle, notes: string } | null>(null);
   const [currentCadastroVtrTab, setCurrentCadastroVtrTab] = useState<number>(0);
   const [showClearHistoryModal, setShowClearHistoryModal] = useState(false);
-  const [showDezembroLaranjaModal, setShowDezembroLaranjaModal] = useState(false);
-  const [dezembroLaranjaTab, setDezembroLaranjaTab] = useState<string>('geral');
+  const [showNatalModal, setShowNatalModal] = useState(false);
+  const [natalTab, setNatalTab] = useState<string>('mensagem');
+  const [natalSnowEnabled, setNatalSnowEnabled] = useState(true);
   const [clearingHistory, setClearingHistory] = useState(false);
   const [isExtractingPlate, setIsExtractingPlate] = useState(false);
   const [cadastroVtrFormData, setCadastroVtrFormData] = useState<any>({
@@ -4300,14 +4302,22 @@ export default function App() {
         onMarkAllRead={markAllAsRead}
       />
 
-      <DezembroLaranjaModal 
-        isOpen={showDezembroLaranjaModal} 
-        onClose={() => setShowDezembroLaranjaModal(false)} 
-        initialTab={dezembroLaranjaTab}
+      <NatalSnowfall enabled={natalSnowEnabled} />
+
+      <NatalModal 
+        isOpen={showNatalModal} 
+        onClose={() => setShowNatalModal(false)} 
+        initialTab={natalTab}
+        userName={user.displayName || 'Policial Militar'}
+        omeOrigem={omeOrigem}
       />
 
       <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 pb-20 md:pb-0 md:pl-64 transition-colors duration-300">
-        <DezembroLaranjaTopBar onOpenModal={(tab) => { setDezembroLaranjaTab(tab || 'geral'); setShowDezembroLaranjaModal(true); }} />
+        <NatalTopBar 
+          onOpenModal={(tab) => { setNatalTab(tab || 'mensagem'); setShowNatalModal(true); }} 
+          snowEnabled={natalSnowEnabled}
+          onToggleSnow={() => setNatalSnowEnabled((prev) => !prev)}
+        />
         {/* Logout Confirmation Modal */}
         {showLogoutModal && (
           <div className="fixed inset-0 z-[300] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
@@ -4375,17 +4385,17 @@ export default function App() {
 
         {/* Sidebar Desktop */}
         <aside className="hidden md:flex flex-col fixed left-0 top-0 bottom-0 w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 transition-colors duration-300">
-          <div className="flex flex-col bg-slate-950 text-white border-b-4 border-orange-500 shadow-lg relative overflow-hidden">
-            <div className="bg-gradient-to-r from-slate-950 via-orange-950 to-slate-900 px-3 py-1.5 flex items-center justify-between border-b border-orange-700/40">
-              <div className="flex items-center gap-1.5 text-[10px] font-black uppercase text-orange-200 tracking-wider">
-                <DezembroLaranjaEmblem size={14} />
-                <span>Dezembro Laranja</span>
+          <div className="flex flex-col bg-slate-950 text-white border-b-4 border-amber-500 shadow-lg relative overflow-hidden">
+            <div className="bg-gradient-to-r from-emerald-950 via-red-950 to-emerald-950 px-3 py-1.5 flex items-center justify-between border-b border-amber-400/35">
+              <div className="flex items-center gap-1.5 text-[10px] font-black uppercase text-amber-200 tracking-wider">
+                <NatalEmblem size={14} />
+                <span>Natal 2026</span>
               </div>
               <button 
-                onClick={() => { setDezembroLaranjaTab('geral'); setShowDezembroLaranjaModal(true); }}
-                className="text-[9px] font-bold text-orange-200 bg-orange-900/70 hover:bg-orange-800 px-1.5 py-0.5 rounded border border-orange-500/40 transition-colors cursor-pointer whitespace-nowrap"
+                onClick={() => { setNatalTab('cartao'); setShowNatalModal(true); }}
+                className="text-[9px] font-bold text-amber-100 bg-red-900/80 hover:bg-red-800 px-1.5 py-0.5 rounded border border-amber-300/40 transition-colors cursor-pointer whitespace-nowrap"
               >
-                Guia SBD
+                Cartão
               </button>
             </div>
             <div className="p-5 flex items-center gap-3">
@@ -4536,7 +4546,7 @@ export default function App() {
         </nav>
 
         {/* Mobile Header */}
-        <header className="md:hidden bg-slate-950 text-white border-b-4 border-orange-500 p-3.5 flex items-center justify-between sticky top-0 z-[150] shadow-lg">
+        <header className="md:hidden bg-gradient-to-r from-emerald-950 via-red-950 to-emerald-950 text-white border-b-4 border-amber-500 p-3.5 flex items-center justify-between sticky top-0 z-[150] shadow-lg">
           <div className="flex items-center gap-3">
             <div className="bg-white p-1 rounded-lg shadow-sm">
               <SafeImage 
@@ -4550,10 +4560,10 @@ export default function App() {
               <div className="flex items-center gap-1.5">
                 <span className="font-black text-lg tracking-tighter leading-none">{omeOrigem}</span>
                 <button 
-                  onClick={() => { setDezembroLaranjaTab('geral'); setShowDezembroLaranjaModal(true); }}
-                  className="px-2 py-0.5 bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 text-white rounded-full text-[8px] font-black uppercase flex items-center gap-1 border border-orange-300/50 shadow-sm active:scale-95 cursor-pointer whitespace-nowrap"
+                  onClick={() => { setNatalTab('cartao'); setShowNatalModal(true); }}
+                  className="px-2 py-0.5 bg-gradient-to-r from-red-700 to-amber-600 text-amber-50 rounded-full text-[8px] font-black uppercase flex items-center gap-1 border border-amber-300/50 shadow-sm active:scale-95 cursor-pointer whitespace-nowrap"
                 >
-                  <Ribbon size={9} /> Dezembro Laranja
+                  <TreePine size={9} /> Natal 2026
                 </button>
               </div>
               <span className="text-[9px] font-bold opacity-80 uppercase">PMPE</span>
@@ -4666,21 +4676,21 @@ export default function App() {
                   />
                 </div>
 
-                <header className="mb-8 p-8 sm:p-10 bg-white dark:bg-slate-900 rounded-[3rem] border-b-[12px] border-orange-600 dark:border-orange-500 shadow-2xl relative overflow-hidden flex flex-col items-center text-center z-10 transition-colors">
-                  <div className="absolute top-0 left-0 w-full h-2.5 bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600"></div>
+                <header className="mb-8 p-8 sm:p-10 bg-white dark:bg-slate-900 rounded-[3rem] border-b-[12px] border-red-800 dark:border-amber-500 shadow-2xl relative overflow-hidden flex flex-col items-center text-center z-10 transition-colors">
+                  <div className="absolute top-0 left-0 w-full h-2.5 bg-gradient-to-r from-emerald-700 via-amber-400 to-red-700"></div>
                   
-                  {/* Campanha Dezembro Laranja Badge in Dashboard Header */}
+                  {/* Natal 2026 Badge in Dashboard Header */}
                   <button
                     type="button"
-                    onClick={() => { setDezembroLaranjaTab('geral'); setShowDezembroLaranjaModal(true); }}
-                    className="inline-flex items-center gap-2 px-4 py-1.5 bg-orange-50 hover:bg-orange-100/90 dark:bg-orange-950/70 dark:hover:bg-orange-900/70 border border-orange-300 dark:border-orange-700/60 rounded-full mb-5 text-orange-900 dark:text-orange-200 font-extrabold text-xs uppercase tracking-wider shadow-sm transition-all hover:scale-105 active:scale-95 cursor-pointer group"
-                    title="Clique para saber mais sobre a campanha Dezembro Laranja (SBD)"
+                    onClick={() => { setNatalTab('mensagem'); setShowNatalModal(true); }}
+                    className="inline-flex items-center gap-2 px-4 py-1.5 bg-emerald-50 hover:bg-emerald-100/90 dark:bg-emerald-950/70 dark:hover:bg-emerald-900/70 border border-amber-400/70 dark:border-amber-500/50 rounded-full mb-5 text-emerald-950 dark:text-amber-200 font-extrabold text-xs tracking-wide shadow-sm transition-all hover:scale-105 active:scale-95 cursor-pointer group"
+                    title="Abrir mensagem de Natal e cartão digital"
                   >
-                    <OrangeRibbonSVG className="w-4 h-4 group-hover:rotate-12 transition-transform" />
-                    <span>Campanha Dezembro Laranja • Prevenção ao Câncer de Pele (SBD)</span>
+                    <ChristmasTreeSVG className="w-4 h-4 group-hover:scale-110 transition-transform" />
+                    <span>Feliz Natal e Próspero 2027 · Família {omeOrigem}</span>
                   </button>
 
-                  <div className="bg-white dark:bg-slate-800 p-5 rounded-[2.5rem] shadow-xl mb-6 relative z-10 border border-slate-100 dark:border-slate-700">
+                  <div className="bg-white dark:bg-slate-800 p-5 rounded-[2.5rem] shadow-xl mb-6 relative z-10 border border-amber-200/70 dark:border-amber-500/30">
                     <SafeImage 
                       src={ASSETS.LOGO_14BPM} 
                       alt={`Logo ${omeOrigem}`} 
@@ -4690,26 +4700,29 @@ export default function App() {
                   </div>
                   <div className="relative z-10">
                     <h1 className="text-4xl sm:text-5xl font-black text-slate-900 dark:text-slate-100 tracking-tighter mb-2"><span>Olá, {user.displayName?.split(' ')[0]}!</span></h1>
-                    <p className="text-orange-700 dark:text-orange-400 font-black text-2xl uppercase tracking-tight"><span>{omeOrigem}</span></p>
+                    <p className="text-red-800 dark:text-amber-400 font-black text-2xl uppercase tracking-tight"><span>{omeOrigem}</span></p>
                     <p className="text-slate-500 dark:text-slate-400 font-bold text-base uppercase tracking-widest opacity-60"><span>PMPE</span></p>
                     <div className="flex flex-col items-center justify-center gap-2 mt-4">
                       <div className="flex items-center justify-center gap-4">
-                        <div className="h-px w-12 bg-slate-200 dark:bg-slate-800"></div>
+                        <div className="h-px w-12 bg-amber-300/70 dark:bg-amber-600/50"></div>
                         <SafeImage 
                           src={LOGO_SISCOPI_URL} 
                           alt="SisCOpI Logo" 
                           className="h-12 w-auto object-contain" 
                           height={48}
                         />
-                        <div className="h-px w-12 bg-slate-200 dark:bg-slate-800"></div>
+                        <div className="h-px w-12 bg-amber-300/70 dark:bg-amber-600/50"></div>
                       </div>
                       <p className="text-slate-400 font-bold text-[10px] uppercase tracking-[0.2em]">Sistema de Cadastramento Operacional Integrado</p>
                     </div>
                   </div>
                 </header>
 
-                {/* Banner de Destaque: Dezembro Laranja - Prevenção ao Câncer de Pele */}
-                <DezembroLaranjaBanner onOpenModal={(tab) => { setDezembroLaranjaTab(tab || 'geral'); setShowDezembroLaranjaModal(true); }} />
+                {/* Banner de Destaque: Natal 2026 */}
+                <NatalBanner 
+                  onOpenModal={(tab) => { setNatalTab(tab || 'mensagem'); setShowNatalModal(true); }} 
+                  omeOrigem={omeOrigem}
+                />
 
                 {/* Banners Individuais: Polícia Ágil, Dentro do QSH & Escalas PMPE */}
                 <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 mb-8">
