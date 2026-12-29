@@ -41,7 +41,6 @@ import { collection, onSnapshot, query, orderBy, limit, addDoc, doc, setDoc } fr
 
 import { 
   QUADRANT_COORDINATES, 
-  QUADRANT_21_2_COORDINATES, 
   MAP_ID, 
   TIPO_SERVICO_VT_LIST 
 } from '../constants';
@@ -387,11 +386,6 @@ export default function InsideQSH({ user, isAdmin, isLocalMode, db }: InsideQSHP
       id: 'qsh-21',
       name: 'QSH 21.0 (Serra Talhada - SDS/PE)',
       coordinates: QUADRANT_COORDINATES
-    },
-    {
-      id: 'qsh-21-2',
-      name: 'QSH 21.2 (São José do Belmonte - SDS/PE)',
-      coordinates: QUADRANT_21_2_COORDINATES
     }
   ]);
   const [activeQuadrantId, setActiveQuadrantId] = useState<string>('qsh-21');
@@ -448,17 +442,6 @@ export default function InsideQSH({ user, isAdmin, isLocalMode, db }: InsideQSHP
       note: "CVLI suspeito relatado próximo ao beco escuro. Iluminação falha no quadrante superior esquerdo aumentando o risco local.",
       quadrantId: "qsh-21",
       userName: "Operador Convidado"
-    },
-    {
-      id: "qsh212-rep1",
-      timestamp: Date.now() - 3600000 * 1,
-      quality: 5,
-      safety: 4,
-      hygiene: 3,
-      coordinates: { lat: -7.86816, lng: -38.76791 },
-      note: "Ocorrência grave de CVLI registrada. Equipes do Batalhão acionadas e patrulhamento tático mobilizado no setor de São José do Belmonte.",
-      quadrantId: "qsh-21-2",
-      userName: "Operador Convidado"
     }
   ]);
 
@@ -486,7 +469,10 @@ export default function InsideQSH({ user, isAdmin, isLocalMode, db }: InsideQSHP
     if (isLocalMode) {
       try {
         const localReports = localStorage.getItem('siscopi_qsh_reports');
-        if (localReports) setReports(JSON.parse(localReports));
+        if (localReports) {
+          const parsedReports: QSHReport[] = JSON.parse(localReports);
+          setReports(parsedReports.filter(r => r.quadrantId !== 'qsh-21-2'));
+        }
 
         const localGoals = localStorage.getItem('siscopi_qsh_goals');
         if (localGoals) {
@@ -511,6 +497,7 @@ export default function InsideQSH({ user, isAdmin, isLocalMode, db }: InsideQSHP
       const list: QSHReport[] = [];
       snapshot.forEach((docSnap) => {
         const d = docSnap.data();
+        if (d.quadrantId === 'qsh-21-2') return;
         list.push({
           id: docSnap.id,
           timestamp: d.timestamp || Date.now(),
@@ -779,9 +766,7 @@ export default function InsideQSH({ user, isAdmin, isLocalMode, db }: InsideQSHP
 
   const locationPresets = [
     { name: "QSH 21.0 - Unidade", lat: -7.99011, lng: -38.28605 },
-    { name: "QSH 21.0 - Setor Leste", lat: -7.98772, lng: -38.27435 },
-    { name: "QSH 21.2 - Unidade", lat: -7.86816, lng: -38.76791 },
-    { name: "QSH 21.2 - Setor Leste", lat: -7.87984, lng: -38.74227 }
+    { name: "QSH 21.0 - Setor Leste", lat: -7.98772, lng: -38.27435 }
   ];
 
 
