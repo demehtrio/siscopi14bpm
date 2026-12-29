@@ -160,47 +160,47 @@
   }
 }
 
-/* Tema Natalino: compositor-only subtle snowfall and string light twinkle */
-@keyframes natal-snow-fall {
+/* Tema Ano Novo 2027: compositor-only subtle golden sparkles and shimmer */
+@keyframes anonovo-sparkle-float {
   0% {
-    transform: translate3d(0, -5vh, 0) rotate(0deg);
+    transform: translate3d(0, -5vh, 0) scale(0.85);
   }
   50% {
-    transform: translate3d(var(--natal-drift, 16px), 52vh, 0) rotate(180deg);
+    transform: translate3d(var(--anonovo-drift, 14px), 52vh, 0) scale(1.1);
   }
   100% {
-    transform: translate3d(calc(var(--natal-drift, 16px) * -0.4), 108vh, 0) rotate(360deg);
+    transform: translate3d(calc(var(--anonovo-drift, 14px) * -0.4), 108vh, 0) scale(0.8);
   }
 }
 
-@keyframes natal-twinkle {
+@keyframes anonovo-shimmer {
   0%, 100% {
     opacity: 1;
     transform: scale(1);
   }
   50% {
-    opacity: 0.45;
-    transform: scale(0.92);
+    opacity: 0.4;
+    transform: scale(0.85);
   }
 }
 
-.natal-snowflake {
-  animation-name: natal-snow-fall;
+.anonovo-particle {
+  animation-name: anonovo-sparkle-float;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
   will-change: transform;
 }
 
-.natal-twinkle {
-  animation: natal-twinkle 2.4s ease-in-out infinite;
+.anonovo-shimmer {
+  animation: anonovo-shimmer 2.2s ease-in-out infinite;
   will-change: opacity, transform;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .natal-snowflake {
+  .anonovo-particle {
     display: none !important;
   }
-  .natal-twinkle {
+  .anonovo-shimmer {
     animation: none !important;
   }
 }

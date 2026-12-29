@@ -100,8 +100,7 @@ import {
   Phone,
   Heart,
   LifeBuoy,
-  Gauge,
-  TreePine
+  Gauge
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { jsPDF } from 'jspdf';
@@ -110,13 +109,13 @@ import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import InsideQSH from './components/InsideQSH';
 import {
-  NatalTopBar,
-  NatalBanner,
-  NatalModal,
-  NatalEmblem,
-  NatalSnowfall,
-  ChristmasTreeSVG
-} from './components/Natal';
+  AnoNovoTopBar,
+  AnoNovoBanner,
+  AnoNovoModal,
+  AnoNovoEmblem,
+  AnoNovoSparkles,
+  FireworksBurstSVG
+} from './components/AnoNovo';
 import CalculoKmVtr from './components/CalculoKmVtr';
 import { ASSETS } from './assets/logos';
 import autovisionLogo from './assets/images/autovision_logo_1780679135411.png';
@@ -930,9 +929,9 @@ export default function App() {
   const [maintenanceModal, setMaintenanceModal] = useState<{ vehicle: Vehicle, notes: string } | null>(null);
   const [currentCadastroVtrTab, setCurrentCadastroVtrTab] = useState<number>(0);
   const [showClearHistoryModal, setShowClearHistoryModal] = useState(false);
-  const [showNatalModal, setShowNatalModal] = useState(false);
-  const [natalTab, setNatalTab] = useState<string>('mensagem');
-  const [natalSnowEnabled, setNatalSnowEnabled] = useState(true);
+  const [showAnoNovoModal, setShowAnoNovoModal] = useState(false);
+  const [anoNovoTab, setAnoNovoTab] = useState<string>('mensagem');
+  const [anoNovoSparklesEnabled, setAnoNovoSparklesEnabled] = useState(true);
   const [clearingHistory, setClearingHistory] = useState(false);
   const [isExtractingPlate, setIsExtractingPlate] = useState(false);
   const [cadastroVtrFormData, setCadastroVtrFormData] = useState<any>({
@@ -4302,21 +4301,21 @@ export default function App() {
         onMarkAllRead={markAllAsRead}
       />
 
-      <NatalSnowfall enabled={natalSnowEnabled} />
+      <AnoNovoSparkles enabled={anoNovoSparklesEnabled} />
 
-      <NatalModal 
-        isOpen={showNatalModal} 
-        onClose={() => setShowNatalModal(false)} 
-        initialTab={natalTab}
+      <AnoNovoModal 
+        isOpen={showAnoNovoModal} 
+        onClose={() => setShowAnoNovoModal(false)} 
+        initialTab={anoNovoTab}
         userName={user.displayName || 'Policial Militar'}
         omeOrigem={omeOrigem}
       />
 
       <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 pb-20 md:pb-0 md:pl-64 transition-colors duration-300">
-        <NatalTopBar 
-          onOpenModal={(tab) => { setNatalTab(tab || 'mensagem'); setShowNatalModal(true); }} 
-          snowEnabled={natalSnowEnabled}
-          onToggleSnow={() => setNatalSnowEnabled((prev) => !prev)}
+        <AnoNovoTopBar 
+          onOpenModal={(tab) => { setAnoNovoTab(tab || 'mensagem'); setShowAnoNovoModal(true); }} 
+          sparklesEnabled={anoNovoSparklesEnabled}
+          onToggleSparkles={() => setAnoNovoSparklesEnabled((prev) => !prev)}
         />
         {/* Logout Confirmation Modal */}
         {showLogoutModal && (
@@ -4385,15 +4384,15 @@ export default function App() {
 
         {/* Sidebar Desktop */}
         <aside className="hidden md:flex flex-col fixed left-0 top-0 bottom-0 w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 transition-colors duration-300">
-          <div className="flex flex-col bg-slate-950 text-white border-b-4 border-amber-500 shadow-lg relative overflow-hidden">
-            <div className="bg-gradient-to-r from-emerald-950 via-red-950 to-emerald-950 px-3 py-1.5 flex items-center justify-between border-b border-amber-400/35">
+          <div className="flex flex-col bg-slate-950 text-white border-b-4 border-amber-400 shadow-lg relative overflow-hidden">
+            <div className="bg-gradient-to-r from-slate-950 via-indigo-950 to-slate-950 px-3 py-1.5 flex items-center justify-between border-b border-amber-300/30">
               <div className="flex items-center gap-1.5 text-[10px] font-black uppercase text-amber-200 tracking-wider">
-                <NatalEmblem size={14} />
-                <span>Natal 2026</span>
+                <AnoNovoEmblem size={14} />
+                <span>Réveillon 2027</span>
               </div>
               <button 
-                onClick={() => { setNatalTab('cartao'); setShowNatalModal(true); }}
-                className="text-[9px] font-bold text-amber-100 bg-red-900/80 hover:bg-red-800 px-1.5 py-0.5 rounded border border-amber-300/40 transition-colors cursor-pointer whitespace-nowrap"
+                onClick={() => { setAnoNovoTab('cartao'); setShowAnoNovoModal(true); }}
+                className="text-[9px] font-bold text-amber-100 bg-amber-500/20 hover:bg-amber-500/30 px-1.5 py-0.5 rounded border border-amber-300/40 transition-colors cursor-pointer whitespace-nowrap"
               >
                 Cartão
               </button>
@@ -4546,7 +4545,7 @@ export default function App() {
         </nav>
 
         {/* Mobile Header */}
-        <header className="md:hidden bg-gradient-to-r from-emerald-950 via-red-950 to-emerald-950 text-white border-b-4 border-amber-500 p-3.5 flex items-center justify-between sticky top-0 z-[150] shadow-lg">
+        <header className="md:hidden bg-gradient-to-r from-slate-950 via-indigo-950 to-slate-950 text-white border-b-4 border-amber-400 p-3.5 flex items-center justify-between sticky top-0 z-[150] shadow-lg">
           <div className="flex items-center gap-3">
             <div className="bg-white p-1 rounded-lg shadow-sm">
               <SafeImage 
@@ -4560,10 +4559,10 @@ export default function App() {
               <div className="flex items-center gap-1.5">
                 <span className="font-black text-lg tracking-tighter leading-none">{omeOrigem}</span>
                 <button 
-                  onClick={() => { setNatalTab('cartao'); setShowNatalModal(true); }}
-                  className="px-2 py-0.5 bg-gradient-to-r from-red-700 to-amber-600 text-amber-50 rounded-full text-[8px] font-black uppercase flex items-center gap-1 border border-amber-300/50 shadow-sm active:scale-95 cursor-pointer whitespace-nowrap"
+                  onClick={() => { setAnoNovoTab('cartao'); setShowAnoNovoModal(true); }}
+                  className="px-2 py-0.5 bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 rounded-full text-[8px] font-black uppercase flex items-center gap-1 border border-amber-200/70 shadow-sm active:scale-95 cursor-pointer whitespace-nowrap"
                 >
-                  <TreePine size={9} /> Natal 2026
+                  <Sparkles size={9} /> 2027
                 </button>
               </div>
               <span className="text-[9px] font-bold opacity-80 uppercase">PMPE</span>
@@ -4676,21 +4675,21 @@ export default function App() {
                   />
                 </div>
 
-                <header className="mb-8 p-8 sm:p-10 bg-white dark:bg-slate-900 rounded-[3rem] border-b-[12px] border-red-800 dark:border-amber-500 shadow-2xl relative overflow-hidden flex flex-col items-center text-center z-10 transition-colors">
-                  <div className="absolute top-0 left-0 w-full h-2.5 bg-gradient-to-r from-emerald-700 via-amber-400 to-red-700"></div>
+                <header className="mb-8 p-8 sm:p-10 bg-white dark:bg-slate-900 rounded-[3rem] border-b-[12px] border-slate-900 dark:border-amber-400 shadow-2xl relative overflow-hidden flex flex-col items-center text-center z-10 transition-colors">
+                  <div className="absolute top-0 left-0 w-full h-2.5 bg-gradient-to-r from-indigo-900 via-amber-400 to-slate-800"></div>
                   
-                  {/* Natal 2026 Badge in Dashboard Header */}
+                  {/* Ano Novo 2027 Badge in Dashboard Header */}
                   <button
                     type="button"
-                    onClick={() => { setNatalTab('mensagem'); setShowNatalModal(true); }}
-                    className="inline-flex items-center gap-2 px-4 py-1.5 bg-emerald-50 hover:bg-emerald-100/90 dark:bg-emerald-950/70 dark:hover:bg-emerald-900/70 border border-amber-400/70 dark:border-amber-500/50 rounded-full mb-5 text-emerald-950 dark:text-amber-200 font-extrabold text-xs tracking-wide shadow-sm transition-all hover:scale-105 active:scale-95 cursor-pointer group"
-                    title="Abrir mensagem de Natal e cartão digital"
+                    onClick={() => { setAnoNovoTab('mensagem'); setShowAnoNovoModal(true); }}
+                    className="inline-flex items-center gap-2 px-4 py-1.5 bg-slate-950 hover:bg-indigo-950 dark:bg-amber-400/15 dark:hover:bg-amber-400/25 border border-amber-400/70 dark:border-amber-400/50 rounded-full mb-5 text-amber-200 dark:text-amber-200 font-extrabold text-xs tracking-wide shadow-sm transition-all hover:scale-105 active:scale-95 cursor-pointer group"
+                    title="Abrir mensagem de Ano Novo e cartão digital 2027"
                   >
-                    <ChristmasTreeSVG className="w-4 h-4 group-hover:scale-110 transition-transform" />
-                    <span>Feliz Natal e Próspero 2027 · Família {omeOrigem}</span>
+                    <FireworksBurstSVG className="w-4 h-4 group-hover:scale-110 transition-transform" />
+                    <span>Feliz Ano Novo 2027 · Família {omeOrigem}</span>
                   </button>
 
-                  <div className="bg-white dark:bg-slate-800 p-5 rounded-[2.5rem] shadow-xl mb-6 relative z-10 border border-amber-200/70 dark:border-amber-500/30">
+                  <div className="bg-white dark:bg-slate-800 p-5 rounded-[2.5rem] shadow-xl mb-6 relative z-10 border border-amber-200/70 dark:border-amber-400/30">
                     <SafeImage 
                       src={ASSETS.LOGO_14BPM} 
                       alt={`Logo ${omeOrigem}`} 
@@ -4700,27 +4699,27 @@ export default function App() {
                   </div>
                   <div className="relative z-10">
                     <h1 className="text-4xl sm:text-5xl font-black text-slate-900 dark:text-slate-100 tracking-tighter mb-2"><span>Olá, {user.displayName?.split(' ')[0]}!</span></h1>
-                    <p className="text-red-800 dark:text-amber-400 font-black text-2xl uppercase tracking-tight"><span>{omeOrigem}</span></p>
+                    <p className="text-indigo-950 dark:text-amber-300 font-black text-2xl uppercase tracking-tight"><span>{omeOrigem}</span></p>
                     <p className="text-slate-500 dark:text-slate-400 font-bold text-base uppercase tracking-widest opacity-60"><span>PMPE</span></p>
                     <div className="flex flex-col items-center justify-center gap-2 mt-4">
                       <div className="flex items-center justify-center gap-4">
-                        <div className="h-px w-12 bg-amber-300/70 dark:bg-amber-600/50"></div>
+                        <div className="h-px w-12 bg-amber-300/70 dark:bg-amber-500/50"></div>
                         <SafeImage 
                           src={LOGO_SISCOPI_URL} 
                           alt="SisCOpI Logo" 
                           className="h-12 w-auto object-contain" 
                           height={48}
                         />
-                        <div className="h-px w-12 bg-amber-300/70 dark:bg-amber-600/50"></div>
+                        <div className="h-px w-12 bg-amber-300/70 dark:bg-amber-500/50"></div>
                       </div>
                       <p className="text-slate-400 font-bold text-[10px] uppercase tracking-[0.2em]">Sistema de Cadastramento Operacional Integrado</p>
                     </div>
                   </div>
                 </header>
 
-                {/* Banner de Destaque: Natal 2026 */}
-                <NatalBanner 
-                  onOpenModal={(tab) => { setNatalTab(tab || 'mensagem'); setShowNatalModal(true); }} 
+                {/* Banner de Destaque: Ano Novo 2027 */}
+                <AnoNovoBanner 
+                  onOpenModal={(tab) => { setAnoNovoTab(tab || 'mensagem'); setShowAnoNovoModal(true); }} 
                   omeOrigem={omeOrigem}
                 />
 
